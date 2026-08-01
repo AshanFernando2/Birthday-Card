@@ -1,0 +1,933 @@
+/* ===========================
+   RESET
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    background:linear-gradient(135deg, #ffe0ec 0%, #ffd6e8 35%, #e8d9ff 70%, #d9e8ff 100%);
+
+    font-family:Arial, sans-serif;
+}
+
+
+/* ===========================
+   BACKGROUND
+=========================== */
+
+.background{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background:
+    radial-gradient(circle at 15% 20%, #ffb6d9 2px, transparent 3px),
+    radial-gradient(circle at 70% 15%, #c9a8ff 2px, transparent 3px),
+    radial-gradient(circle at 35% 45%, #ffd97a 2px, transparent 3px),
+    radial-gradient(circle at 85% 40%, #a8d8ff 2px, transparent 3px),
+    radial-gradient(circle at 50% 80%, #ffb6d9 2px, transparent 3px),
+    radial-gradient(circle at 90% 70%, #c9a8ff 2px, transparent 3px),
+    radial-gradient(circle at 10% 75%, #ffd97a 2px, transparent 3px);
+
+    animation:twinkle 4s infinite alternate;
+}
+
+
+@keyframes twinkle{
+
+    from{
+        opacity:.5;
+    }
+
+    to{
+        opacity:1;
+    }
+}
+
+
+
+/* ===========================
+   CONTAINER
+=========================== */
+
+.container{
+
+    position:relative;
+
+    text-align:center;
+
+    z-index:5;
+}
+
+
+
+#hint{
+
+    color:#fff3b0;
+
+    font-family:'Pacifico', cursive;
+
+    font-size:30px;
+
+    font-weight:normal;
+
+    letter-spacing:.5px;
+
+    -webkit-text-stroke:1px #a4508b;
+
+    text-stroke:1px #a4508b;
+
+    text-shadow:
+        -1px -1px 0 #a4508b,
+        1px -1px 0 #a4508b,
+        -1px 1px 0 #a4508b,
+        1px 1px 0 #a4508b,
+        0 4px 10px rgba(0,0,0,.3);
+
+    margin-top:-30px;
+
+    margin-bottom:40px;
+
+    animation:float 2s infinite alternate;
+
+    position:relative;
+
+    top:0;
+
+    transition:top .5s ease;
+}
+
+
+#hint.lifted{
+
+    top:-52px;
+}
+
+
+
+@keyframes float{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-10px);
+    }
+
+}
+
+
+
+/* ===========================
+   ENVELOPE
+=========================== */
+
+.envelope{
+
+    position:relative;
+
+    width:300px;
+
+    height:200px;
+    border: 3px solid #a4508b;
+
+    background:#ffc2d6;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    box-shadow:0 15px 30px rgba(0,0,0,.15), 0 0 40px rgba(255,194,214,.5);
+
+    overflow:hidden;
+
+    transition:.8s ease;
+
+    z-index:1;
+
+}
+
+
+/* Move entire envelope down */
+
+.envelope.open{
+
+    transform:translateY(70px) translateX(-35px) rotate(-10deg) scale(.9);
+    
+    overflow:visible;
+
+}
+
+
+
+/* ===========================
+   FLAP
+=========================== */
+
+.flap{
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+
+    background:#ff9ebb;
+
+
+    clip-path:polygon(0 0,50% 55%,100% 0);
+
+
+    transform-origin:top;
+
+
+    transition:.8s;
+
+
+    z-index:3;
+
+}
+
+
+
+/* Open flap */
+
+.envelope.open .flap{
+
+    transform:rotateX(180deg);
+
+}
+
+
+
+/* ===========================
+   LETTER
+=========================== */
+
+.letter{
+
+    position:absolute;
+
+
+    left:50%;
+
+    bottom:5%;
+
+
+    width:90%;
+
+    height:90%;
+
+
+    background:#fff0f5;
+
+
+    border-radius:15px;
+
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    overflow:hidden;
+
+
+    transform:translateX(-50%);
+
+
+    transition:all .8s ease;
+
+
+    opacity:0;
+
+
+    z-index:1;
+
+}
+
+
+
+
+/* ===========================
+   LETTER OPEN POSITION
+=========================== */
+
+.envelope.open .letter{
+
+    position:fixed;
+    width:clamp(240px, 70vw, 360px);
+    height:clamp(380px, 65vh, 520px);
+    left:50%;
+    top:42%;
+    bottom:auto;
+    transform:translate(calc(-50% + 110px),-50%) rotate(10deg);
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,.15), 0 0 60px rgba(255,158,187,.5);
+    opacity:1;
+    z-index:20;
+
+}
+
+
+
+/* ===========================
+   CARD CONTENT
+=========================== */
+
+.card-content{
+
+
+    width:100%;
+
+    height:100%;
+
+
+    padding:35px;
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    justify-content:flex-start;
+
+
+    align-items:center;
+
+
+    gap:18px;
+
+
+    text-align:center;
+
+
+    opacity:0;
+
+
+    transition:1s;
+    z-index:3;
+
+}
+
+
+
+.envelope.open .card-content{
+
+    opacity:1;
+
+}
+
+
+
+/* ===========================
+   TEXT
+=========================== */
+
+
+.card-content h1{
+
+
+    font-size:48px;
+
+
+    color:#ff6f9c;
+
+}
+
+
+
+.card-content h2{
+
+
+    font-size:34px;
+
+
+    color:#c06c9e;
+
+}
+
+
+
+.card-content p{
+
+
+    font-size:24px;
+
+
+    line-height:1.6;
+
+
+    color:#8d6b7a;
+
+}
+
+
+
+/* ===========================
+   DECORATIONS
+=========================== */
+
+/* Heart wax seal on the envelope flap */
+
+.envelope::after{
+
+    content:"🎁";
+
+    position:absolute;
+
+    top:38%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:50px;
+
+    height:50px;
+
+    background:radial-gradient(circle at 35% 30%, #ff9ebb, #e6df86 80%);
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#fff0f5;
+
+    font-size:22px;
+
+    box-shadow:0 4px 10px rgba(0,0,0,.25);
+
+    z-index:4;
+
+    transition:.6s ease;
+
+}
+
+/* GIF Css */
+.float-item.blend-white{
+    mix-blend-mode: multiply;
+}
+/* Fade the seal out as the envelope opens */
+.float-item{
+    position:absolute;
+    font-size:36px;
+    z-index:2;
+    pointer-events:none;
+    
+}
+
+
+.envelope.open::after{
+
+    opacity:0;
+
+    transform:translate(-50%,-50%) scale(.5);
+
+}
+
+
+/* Balloons decorating the corners of the letter */
+
+.letter::before,
+.letter::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:15px;
+
+    width:38px;
+
+    height:60px;
+
+    background-repeat:no-repeat;
+
+    background-size:contain;
+
+    opacity:0;
+
+    transition:opacity 1s ease .3s;
+
+    z-index:2;
+
+}
+
+
+.letter::before{
+
+    left:15px;
+
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'%3E%3Cellipse cx='30' cy='35' rx='28' ry='34' fill='%23ff8fab'/%3E%3Cpolygon points='24,68 36,68 30,78' fill='%23ff8fab'/%3E%3Cline x1='30' y1='78' x2='30' y2='100' stroke='%23c06c9e' stroke-width='2'/%3E%3C/svg%3E");
+
+}
+
+
+.letter::after{
+
+    right:15px;
+
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'%3E%3Cellipse cx='30' cy='35' rx='28' ry='34' fill='%23c9a8ff'/%3E%3Cpolygon points='24,68 36,68 30,78' fill='%23c9a8ff'/%3E%3Cline x1='30' y1='78' x2='30' y2='100' stroke='%238a63d2' stroke-width='2'/%3E%3C/svg%3E");
+
+}
+
+
+/* Reveal the balloons once the envelope is open */
+
+.envelope.open .letter::before,
+.envelope.open .letter::after{
+
+    opacity:1;
+
+}
+
+
+
+/* ===========================
+   CONFETTI (spawned by script.js)
+=========================== */
+
+.confetti-piece{
+
+    position:fixed;
+
+    top:-10px;
+
+    border-radius:2px;
+
+    pointer-events:none;
+
+    z-index:50;
+
+    animation-name:confetti-fall;
+
+    animation-timing-function:ease-in;
+
+    animation-fill-mode:forwards;
+
+}
+
+
+@keyframes confetti-fall{
+
+    from{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(100vh) rotate(360deg);
+        opacity:0;
+    }
+
+}
+
+
+
+/* ===========================
+   BACKGROUND SCENE (cake + balloons)
+=========================== */
+
+.decor{
+
+    position:absolute;
+
+    background-repeat:no-repeat;
+
+    background-size:contain;
+
+    z-index:2;
+
+    pointer-events:none;
+
+}
+
+
+/* Cake sitting at the bottom of the scene */
+
+.cake{
+
+    left:80%;
+
+    bottom:-1%;
+
+    width:220px;
+
+    height:176px;
+
+    transform:translateX(-50%);
+
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160'%3E%3Crect x='20' y='90' width='160' height='60' rx='8' fill='%23ff9ebb'/%3E%3Crect x='20' y='80' width='160' height='14' rx='6' fill='%23fff0f5'/%3E%3Crect x='45' y='50' width='110' height='40' rx='8' fill='%23ffc2d6'/%3E%3Crect x='45' y='42' width='110' height='12' rx='6' fill='%23fff0f5'/%3E%3Crect x='95' y='20' width='6' height='24' fill='%23ffd97a'/%3E%3Cellipse cx='98' cy='16' rx='5' ry='8' fill='%23ff8fab'/%3E%3Crect x='70' y='20' width='6' height='24' fill='%23ffd97a'/%3E%3Cellipse cx='73' cy='16' rx='5' ry='8' fill='%23c9a8ff'/%3E%3Crect x='120' y='20' width='6' height='24' fill='%23ffd97a'/%3E%3Cellipse cx='123' cy='16' rx='5' ry='8' fill='%23a8d8ff'/%3E%3C/svg%3E");
+
+}
+
+
+/* Floating balloons on either side of the envelope */
+
+.balloon-bg{
+
+    width:70px;
+
+    height:120px;
+
+    animation:bob 3s ease-in-out infinite alternate;
+
+}
+
+
+.balloon-bg-left{
+
+    left:8%;
+
+    top:22%;
+
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'%3E%3Cellipse cx='30' cy='35' rx='28' ry='34' fill='%23ff9ebb'/%3E%3Cpolygon points='24,68 36,68 30,78' fill='%23ff9ebb'/%3E%3Cline x1='30' y1='78' x2='30' y2='100' stroke='%23c06c9e' stroke-width='2'/%3E%3C/svg%3E");
+
+}
+
+
+.balloon-bg-right{
+
+    right:8%;
+
+    top:15%;
+
+    animation-delay:1s;
+
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 100'%3E%3Cellipse cx='30' cy='35' rx='28' ry='34' fill='%23a8d8ff'/%3E%3Cpolygon points='24,68 36,68 30,78' fill='%23a8d8ff'/%3E%3Cline x1='30' y1='78' x2='30' y2='100' stroke='%234a90d9' stroke-width='2'/%3E%3C/svg%3E");
+
+}
+
+
+@keyframes bob{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(-18px);
+    }
+
+}
+
+
+
+/* Sprinkle scatter across the whole scene */
+
+.sprinkles{
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpolygon points='15,5 18,12 25,12 19,17 21,24 15,20 9,24 11,17 5,12 12,12' fill='%23ffd97a'/%3E%3Ccircle cx='55' cy='50' r='3' fill='%23ff9ebb'/%3E%3Ccircle cx='65' cy='20' r='2' fill='%23a8d8ff'/%3E%3C/svg%3E");
+
+    background-repeat:repeat;
+
+    background-size:80px 80px;
+
+    opacity:.55;
+
+    z-index:1;
+
+}
+
+
+/* Fairy lights strung across the top */
+
+.lights{
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:60px;
+
+    z-index:2;
+
+}
+
+
+.lights svg{
+
+    width:100%;
+
+    height:100%;
+
+    display:block;
+
+}
+
+
+.lights .bulb{
+
+    animation:bulb-glow 1.6s ease-in-out infinite alternate;
+
+    transform-origin:center;
+
+}
+
+
+@keyframes bulb-glow{
+
+    from{
+        opacity:.4;
+        filter:drop-shadow(0 0 1px currentColor);
+    }
+
+    to{
+        opacity:1;
+        filter:drop-shadow(0 0 6px currentColor);
+    }
+
+}
+
+
+/* Bunting garland banner */
+
+.garland{
+
+    top:56px;
+
+    left:50%;
+
+    width:min(700px,80%);
+
+    height:60px;
+
+    transform:translateX(-50%);
+
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 60'%3E%3Cline x1='0' y1='10' x2='800' y2='10' stroke='%23c9a8ff' stroke-width='2'/%3E%3Cpolygon points='20,10 60,10 40,50' fill='%23ff9ebb'/%3E%3Cpolygon points='100,10 140,10 120,50' fill='%23a8d8ff'/%3E%3Cpolygon points='180,10 220,10 200,50' fill='%23ffd97a'/%3E%3Cpolygon points='260,10 300,10 280,50' fill='%23c9a8ff'/%3E%3Cpolygon points='340,10 380,10 360,50' fill='%23ff9ebb'/%3E%3Cpolygon points='420,10 460,10 440,50' fill='%23a8d8ff'/%3E%3Cpolygon points='500,10 540,10 520,50' fill='%23ffd97a'/%3E%3Cpolygon points='580,10 620,10 600,50' fill='%23c9a8ff'/%3E%3Cpolygon points='660,10 700,10 680,50' fill='%23ff9ebb'/%3E%3Cpolygon points='740,10 780,10 760,50' fill='%23a8d8ff'/%3E%3C/svg%3E");
+
+    z-index:2;
+
+}
+
+
+/* Gift box beside the cake */
+
+.gift-box1{
+
+    left:calc(50% - 8px);
+
+    bottom:-1%;
+
+    width: 52px;
+
+    height:52px;
+
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='40' width='80' height='55' rx='4' fill='%23c9a8ff'/%3E%3Crect x='10' y='53' width='80' height='16' fill='%23fff0f5'/%3E%3Crect x='42' y='40' width='16' height='55' fill='%23fff0f5'/%3E%3Cpath d='M50,40 C30,10 20,30 50,40 C80,30 70,10 50,40 Z' fill='%23ff9ebb'/%3E%3C/svg%3E");
+
+}
+
+.gift-box2{
+
+    left:calc(50% - -8px);
+
+    bottom:-0.5%;
+
+    width:65px;
+
+    height:65px;
+
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='10' y='40' width='80' height='55' rx='4' fill='%23c9a8ff'/%3E%3Crect x='10' y='53' width='80' height='16' fill='%23fff0f5'/%3E%3Crect x='42' y='40' width='16' height='55' fill='%23fff0f5'/%3E%3Cpath d='M50,40 C30,10 20,30 50,40 C80,30 70,10 50,40 Z' fill='%23ff9ebb'/%3E%3C/svg%3E");
+
+}
+
+/* ===========================
+   BACKGROUND PHOTOS
+   (duplicate the HTML block, change position + --tilt + image src)
+=========================== */
+
+.bg-photo-wrap{
+    position:absolute;
+    width:150px;
+    z-index:2;
+    pointer-events:none;
+    animation:bgSlideIn 1s ease-out both;
+}
+
+.bg-photo{
+    background:#fff;
+    padding:8px 8px 26px 8px;
+    border-radius:4px;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+    transform:rotate(var(--tilt,-6deg)) translateY(0);
+    animation:bgFloat 4s ease-in-out infinite alternate;
+}
+
+.bg-photo img{
+    display:block;
+    width:100%;
+    height:auto;
+    border-radius:2px;
+    object-fit:cover;
+}
+
+/* one-time entrance: fades and slides in from the side */
+@keyframes bgSlideIn{
+    from{
+        opacity:0;
+        transform:translateX(-40px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+/* continuous gentle float, keeping the chosen tilt */
+@keyframes bgFloat{
+    from{
+        transform:rotate(var(--tilt,-6deg)) translateY(0);
+    }
+    to{
+        transform:rotate(var(--tilt,-6deg)) translateY(-16px);
+    }
+}
+.photos-mobile{ display:none; }
+
+.letter{
+    overflow:hidden;
+}
+
+.card-content.page{
+    display:none;
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow-y:auto;
+    padding:20px;
+    box-sizing:border-box;
+}
+
+.card-content.page.active{
+    display:flex;
+}
+
+.next-page-btn,
+.prev-page-btn{
+    margin-top:10px;
+    padding:10px 24px;
+    border:none;
+    border-radius:20px;
+    background:#ff9ebb;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* ===========================
+   MOBILE ADJUSTMENTS
+=========================== */
+
+@media (max-width:480px){
+
+    .envelope{
+        width:240px;
+        height:160px;
+        border: 3px solid #a4508b;
+    }
+
+    .envelope.open{
+        transform:translateY(50px) translateX(-25px) rotate(-8deg) scale(.85);
+    }
+
+   
+
+    .card-content h1{
+        font-size:32px;
+    }
+
+    .card-content h2{
+        font-size:22px;
+    }
+
+    .card-content p{
+        font-size:17px;
+    }
+
+    .cake{
+        width:150px;
+        height:120px;
+    }
+
+    .gift-box{
+        left:calc(50% - 110px);
+        width:60px;
+        height:60px;
+    }
+
+    .balloon-bg{
+        width:45px;
+        height:76px;
+    }
+
+    .garland{
+        top:40px;
+        height:40px;
+    }
+
+    .lights{
+        height:40px;
+    }
+
+    #hint.lifted{
+        top:-35px;
+    }
+
+    .container{
+        width:100%;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .cake-gif{
+        width:clamp(80px, 25vw, 140px) !important;
+        top:89vh !important;
+        left:6vw !important;
+    }
+
+    .photos-desktop{ display:none; }
+    .photos-mobile{ display:block; }
+}
